@@ -54,8 +54,9 @@ class ApiService {
         if (this.onUnauthorized) {
           this.onUnauthorized();
         }
+        throw new Error('Sessão expirada ou acesso negado. Por favor, faça login novamente.');
       }
-      throw new Error('Sessão expirada ou acesso negado. Por favor, faça login novamente.');
+      // If skipRedirect is true (like on login), we fall through to parse the JSON error (e.g. "Credenciais inválidas")
     }
 
     const data = await response.json();
