@@ -37,7 +37,7 @@ export const ResetPassword: React.FC = () => {
         setError(null);
 
         try {
-            const response = await apiService.resetPassword('', password);
+            const response = await apiService.resetPassword(token!, password);
             if (response.success) {
                 setSuccess(true);
                 setTimeout(() => navigate('/login'), 3000);
